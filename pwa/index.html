@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090910" />
+  <title>Musicio · Private FM</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <nav class="topnav" aria-label="Musicio navigation">
+    <button class="topnav-link active" data-view="radio">RADIO</button>
+    <button class="topnav-link" data-view="log">LOG</button>
+    <button class="topnav-link" data-view="setup">SETUP</button>
+  </nav>
+
+  <div class="stage">
+    <div class="fluid blue"></div>
+    <div class="fluid violet"></div>
+    <div class="fluid accent"></div>
+    <div class="bg-vignette"></div>
+    <div class="bg-noise"></div>
+
+    <div class="fm-layout">
+      <aside class="signal-panel">
+        <section class="signal-hero">
+          <div>
+            <p class="panel-label">Signal</p>
+            <h2>Private Broadcast</h2>
+          </div>
+          <span class="signal-live"><span></span>ON AIR</span>
+        </section>
+
+        <section class="signal-cover" id="signal-cover">
+          <img id="signal-cover-img" alt="" />
+          <div class="signal-cover-fallback">M</div>
+        </section>
+
+        <section class="signal-now">
+          <span class="signal-eyebrow">Now tuned</span>
+          <strong id="signal-track">等待开播</strong>
+          <span id="signal-artist">点一次日推，让频道启动</span>
+        </section>
+
+        <section class="signal-stats">
+          <div>
+            <span>Local time</span>
+            <strong id="signal-time">0:00</strong>
+          </div>
+          <div>
+            <span>Queue</span>
+            <strong id="signal-queue">0</strong>
+          </div>
+        </section>
+
+        <section>
+          <p class="panel-label">Routes</p>
+          <div class="route-grid">
+            <button data-command="夜晚慢听"><span>Night</span><strong>慢听</strong></button>
+            <button data-command="专注工作，来点不打扰的歌"><span>Focus</span><strong>专注</strong></button>
+            <button data-command="猜你喜欢"><span>QQ</span><strong>猜你喜欢</strong></button>
+            <button data-command="来首华语经典老歌"><span>Memory</span><strong>华语</strong></button>
+          </div>
+        </section>
+
+        <section>
+          <p class="panel-label">Recent</p>
+          <ul class="rail-history" id="rail-history"><li>等待播放记录</li></ul>
+        </section>
+      </aside>
+
+      <main class="fm-card">
+        <header class="fm-header">
+          <div class="header-grid"></div>
+          <div class="header-row">
+            <div>
+              <div class="dj-name">
+                <div class="dj-avatar" id="cover"><img id="cover-img" alt="" /><span>M</span></div>
+                Musicio
+              </div>
+              <div class="dj-status" id="status"><span></span>Connecting...</div>
+            </div>
+            <div class="header-clock" id="clock">0:00</div>
+          </div>
+          <div class="header-cues" aria-hidden="true">
+            <span>QQ Signal</span>
+            <span>Codex DJ</span>
+            <span>Local Memory</span>
+          </div>
+          <div class="wave-field" id="wave-field" aria-hidden="true"></div>
+        </header>
+
+        <section class="fm-body">
+          <section class="meta">
+            <div class="meta-kicker">PRIVATE AI RADIO</div>
+            <h1 id="track-name">等待开播</h1>
+            <div class="meta-line">
+              <span id="track-artist">点一次日推，让频道启动</span>
+              <span id="track-source">Musicio FM</span>
+            </div>
+            <div class="mini-player">
+              <button class="mini-play" id="mini-play" title="播放/暂停">▶</button>
+              <div class="mini-line"><span id="mini-fill"></span></div>
+              <span id="mini-time">0:00 / 0:00</span>
+            </div>
+            <div class="feedback-row" aria-label="推荐反馈">
+              <button id="btn-more-like" type="button" title="后续多推荐这种方向">更多这种</button>
+              <button id="btn-less-like" type="button" title="少推荐这种方向并切歌">少来这种</button>
+            </div>
+          </section>
+
+          <section class="transcript-wrap">
+            <div class="transcript-tabs" aria-label="内容视图">
+              <button type="button" class="active" data-transcript-view="log">LOG</button>
+              <button type="button" data-transcript-view="lyrics">LYRICS</button>
+            </div>
+            <div class="transcript-scroll" id="messages" data-transcript-pane="log">
+              <article class="turn assistant">
+                <div class="turn-head"><span>Musicio</span> · system</div>
+                <div class="turn-body">频道待命。日推、猜你喜欢、点歌都可以从这里开始。</div>
+              </article>
+            </div>
+            <div class="lyrics-scroll" id="lyrics-panel" data-transcript-pane="lyrics" hidden>
+              <div class="lyrics-empty">等待歌词</div>
+            </div>
+            <div class="transcript-fade"></div>
+          </section>
+
+          <section class="player-strip">
+            <span class="player-time" id="time-cur">0:00</span>
+            <div class="player-bars" id="player-bars" aria-label="播放进度"></div>
+            <button class="play-btn" id="btn-play" title="播放/暂停">▶</button>
+            <button class="next-btn" id="btn-next" title="下一首">↷</button>
+          </section>
+        </section>
+      </main>
+
+      <aside class="studio-panel collapsed" id="studio-panel">
+        <div class="studio-head">
+          <h2>Studio</h2>
+          <button id="studio-close" title="关闭">×</button>
+        </div>
+
+        <section class="studio-section" data-panel="radio">
+          <p class="panel-label">Quick Picks</p>
+          <div class="quick-actions">
+            <button data-command="日推">日推</button>
+            <button data-command="猜你喜欢">猜你喜欢</button>
+            <button data-command="来首华语经典老歌">华语经典</button>
+            <button data-command="专注工作，来点不打扰的歌">专注</button>
+            <button data-command="夜晚慢听">夜晚慢听</button>
+            <button data-command="不要这首，再切">换方向</button>
+          </div>
+          <p class="panel-label queue-label">Up Next</p>
+          <ol class="queue-list" id="queue-list"><li class="empty">队列为空</li></ol>
+        </section>
+
+        <section class="studio-section" data-panel="log" hidden>
+          <p class="panel-label">Command</p>
+          <form class="chat-form" id="chat-form">
+            <input id="chat-input" type="text" placeholder="点歌、切歌，或者告诉 Musicio 你的状态..." autocomplete="off" />
+            <button type="submit">SEND</button>
+          </form>
+          <div class="quick-actions single">
+            <button data-command="随便来首歌">随便来首</button>
+            <button data-command="现在播什么">正在播放</button>
+            <button data-command="不要这首，再切">再切</button>
+          </div>
+        </section>
+
+        <section class="studio-section" data-panel="setup" hidden>
+          <p class="panel-label">System</p>
+          <ul class="provider-list" id="provider-list"><li>加载中...</li></ul>
+          <p class="panel-label">Diagnostics</p>
+          <div class="diagnostics-card" id="diagnostics-card">加载中...</div>
+          <p class="panel-label">QQ Playlists</p>
+          <p class="playlist-status" id="playlist-status">加载中...</p>
+          <form class="settings-form playlist-form" id="playlist-form">
+            <input type="text" id="playlist-name-input" placeholder="名称，可选" autocomplete="off" />
+            <input type="text" id="playlist-input" placeholder="QQ 歌单链接或 ID" autocomplete="off" />
+            <button type="submit">SAVE</button>
+          </form>
+          <ul class="playlist-list" id="playlist-list"></ul>
+          <p class="panel-label">Today</p>
+          <p class="muted-block" id="plan-content">加载中...</p>
+          <p class="panel-label">History</p>
+          <ul class="history-list" id="history-list"></ul>
+          <p class="panel-label">Fish TTS · TODO</p>
+          <p class="voice-status" id="voice-status">加载中...</p>
+          <p class="voice-status" id="voice-billing"></p>
+          <form class="settings-form" id="fish-key-form">
+            <input type="password" id="fish-key-input" placeholder="Fish API Key" autocomplete="off" />
+            <button type="submit">SAVE</button>
+          </form>
+          <form class="settings-form" id="voice-search-form">
+            <input type="search" id="voice-query" placeholder="中文 DJ" autocomplete="off" />
+            <button type="submit">SEARCH</button>
+          </form>
+          <ul class="voice-list" id="voice-list"></ul>
+        </section>
+      </aside>
+    </div>
+
+    <button class="studio-toggle" id="studio-toggle" title="Studio">◎</button>
+  </div>
+
+  <audio id="player" preload="auto"></audio>
+  <input id="progress" class="sr-only" type="range" min="0" max="100" value="0" />
+  <input id="vol" class="sr-only" type="range" min="0" max="1" step="0.05" value="0.8" />
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "musicio",
+  "version": "0.1.0",
+  "description": "Musicio — 个人本地 AI 电台。读懂你的听歌习惯，规划声音，像 DJ 那样播报。",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "pwa": "serve pwa -l 8080"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.9.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-cron": "^3.0.3",
+    "ws": "^8.17.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["say", "play", "reason", "segue"],
+  "properties": {
+    "say": {
+      "type": "string"
+    },
+    "play": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["provider", "id", "mid", "mediaMid", "name", "artist"],
+        "properties": {
+          "provider": { "type": "string" },
+          "id": { "type": "string" },
+          "mid": { "type": "string" },
+          "mediaMid": { "type": "string" },
+          "name": { "type": "string" },
+          "artist": { "type": "string" }
+        }
+      }
+    },
+    "reason": {
+      "type": "string"
+    },
+    "segue": {
+      "type": "string"
+    }
+  }
+}

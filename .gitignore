@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Runtime state and generated files
+state.db
+state.db-*
+*.sqlite
+*.sqlite3
+cache/
+logs/
+*.log
+
+# Private user profile and playlist data
+user/*.md
+user/playlists.json
+!user/*.example.md
+!user/playlists.example.json
+!user/README.md
+
+# Local assistant/collaboration notes
+AGENTS.md
+CLAUDE.md
+docs/WORKLOG.md
+docs/ARCHITECTURE_V1.md
+
+# Build/test output
+dist/
+build/
+coverage/
+.nyc_output/
+
+# OS/editor noise
+.DS_Store

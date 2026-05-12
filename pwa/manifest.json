@@ -1,0 +1,13 @@
+{
+  "name": "Musicio · 私人电台",
+  "short_name": "Musicio",
+  "description": "你的 24/7 AI 电台 DJ",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0f14",
+  "theme_color": "#0f0f14",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
